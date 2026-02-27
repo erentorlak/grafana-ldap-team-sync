@@ -178,3 +178,5 @@ grafana_client~=4.2.0
 ldap3~=2.9.1
 PyYAML~=6.0.2
 ```
+
+Credits to : https://github.com/NovatecConsulting/grafana-ldap-sync-script
