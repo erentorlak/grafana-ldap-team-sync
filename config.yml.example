@@ -1,0 +1,48 @@
+config:
+  grafana:
+    # URL of the Grafana server (without protocol)
+    url: grafana.example.com
+    # Protocol: http or https
+    protocol: http
+    # Grafana admin username
+    user: admin
+    # Grafana admin password
+    password: changeme
+    # Optional: Grafana Organization ID (default: 1)
+    # org_id: 1
+
+  ldap:
+    # Use NTLM authentication (Windows AD environments)
+    useNTLM: False
+    # Use SSL/TLS for the LDAP connection
+    useSSL: False
+    # LDAP server hostname or IP
+    url: ldap.example.com
+    # LDAP port (389 for plain, 636 for SSL)
+    port: 389
+
+    # Base DN for group searches
+    groupSearchBase: OU=Groups,DC=example,DC=com
+    # Optional LDAP filter applied when searching for groups
+    groupSearchFilter: "(objectClass=group)"
+    # Follow nested group memberships recursively
+    searchRecursively: True
+
+    # Base DN for user searches
+    userSearchBase: DC=example,DC=com
+    # LDAP filter applied when searching for users
+    userSearchFilter: "(objectClass=user)"
+
+    # Attribute that lists group members (usually 'member' or 'memberUid')
+    memberAttributeName: member
+    # Attribute to use as the Grafana login (username)
+    userLoginAttribute: sAMAccountName
+    # Attribute to use as the Grafana display name
+    userNameAttribute: cn
+    # Attribute to use as the Grafana email address
+    userMailAttribute: mail
+
+    # Service account DN used to bind to LDAP
+    login: CN=service-account,OU=ServiceAccounts,DC=example,DC=com
+    # Service account password
+    password: changeme
