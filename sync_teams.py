@@ -8,9 +8,9 @@ against the corresponding LDAP group (suffix stripped: A210_LDAP → A210):
   - In team but not in LDAP  → remove
 
 Usage:
-    python3 sync_teams.py --config config.yml
-    python3 sync_teams.py --config config.yml --team SalesTeam_LDAP
-    python3 sync_teams.py --config config.yml --dry-run
+    python3 sync_teams.py
+    python3 sync_teams.py --team SalesTeam_LDAP
+    python3 sync_teams.py --dry-run
 """
 
 import argparse
@@ -97,7 +97,7 @@ def sync_all_teams(team_filter=None):
 
 def main():
     parser = argparse.ArgumentParser(description="Sync Grafana _LDAP teams with LDAP groups.")
-    parser.add_argument("--config", dest="config_path", required=True)
+    # The config file defaults to `config.yml` in the current directory.
     parser.add_argument("--team", dest="team_name", default=None,
                         help="Sync only this team (e.g. A210_LDAP)")
     parser.add_argument("--dry-run", dest="dry_run", action="store_true", default=False)
@@ -110,7 +110,7 @@ def main():
     if args.dry_run:
         logger.info("!! DRY-RUN MODE — no changes will be applied !!")
 
-    cfg = config(args.config_path)
+    cfg = config()
     cfg.DRY_RUN = args.dry_run
 
     setup_grafana(cfg)

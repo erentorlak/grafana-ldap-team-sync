@@ -87,18 +87,18 @@ menu_users() {
     case $c in
         1) read -rp "  Group name (e.g. SalesTeam): " grp
            [[ -z "$grp" ]] && { echo -e "  ${RED}Cannot be empty!${NC}"; pause; menu_users; return; }
-           run_cmd "python3 sync_users.py --config $CONFIG_FILE --group $grp --dry-run" ;;
+           run_cmd "python3 sync_users.py --group $grp --dry-run" ;;
         2) read -rp "  LDAP login (e.g. jdoe): " usr
            [[ -z "$usr" ]] && { echo -e "  ${RED}Cannot be empty!${NC}"; pause; menu_users; return; }
-           run_cmd "python3 sync_users.py --config $CONFIG_FILE --user $usr --dry-run" ;;
+           run_cmd "python3 sync_users.py --user $usr --dry-run" ;;
         3) read -rp "  Group name (e.g. SalesTeam): " grp
            [[ -z "$grp" ]] && { echo -e "  ${RED}Cannot be empty!${NC}"; pause; menu_users; return; }
            confirm "Sync group '$grp'? This will create/update Grafana accounts." &&
-           run_cmd "python3 sync_users.py --config $CONFIG_FILE --group $grp" ;;
+           run_cmd "python3 sync_users.py --group $grp" ;;
         4) read -rp "  LDAP login (e.g. jdoe): " usr
            [[ -z "$usr" ]] && { echo -e "  ${RED}Cannot be empty!${NC}"; pause; menu_users; return; }
            confirm "Add user '$usr' to Grafana?" &&
-           run_cmd "python3 sync_users.py --config $CONFIG_FILE --user $usr" ;;
+           run_cmd "python3 sync_users.py --user $usr" ;;
         0) return ;;
         *) echo -e "  ${RED}Invalid choice!${NC}" ;;
     esac
@@ -125,14 +125,14 @@ menu_teams() {
     read -rp "  Choice: " c
 
     case $c in
-        1) run_cmd "python3 sync_teams.py --config $CONFIG_FILE --dry-run" ;;
+        1) run_cmd "python3 sync_teams.py --dry-run" ;;
         2) read_team || { pause; menu_teams; return; }
-           run_cmd "python3 sync_teams.py --config $CONFIG_FILE --team $team --dry-run" ;;
+           run_cmd "python3 sync_teams.py --team $team --dry-run" ;;
         3) confirm "Sync all _LDAP teams? Members will be added or removed." &&
-           run_cmd "python3 sync_teams.py --config $CONFIG_FILE" ;;
+           run_cmd "python3 sync_teams.py" ;;
         4) read_team || { pause; menu_teams; return; }
            confirm "Sync team '$team'?" &&
-           run_cmd "python3 sync_teams.py --config $CONFIG_FILE --team $team" ;;
+           run_cmd "python3 sync_teams.py --team $team" ;;
         0) return ;;
         *) echo -e "  ${RED}Invalid choice!${NC}" ;;
     esac
@@ -158,14 +158,14 @@ menu_full_sync() {
 
     case $c in
         1)  echo -e "\n  ${CYAN}── Step 1/2: User Info Preview ──${NC}"
-            run_cmd "python3 sync_users.py --config $CONFIG_FILE --refresh-existing --dry-run"
+            run_cmd "python3 sync_users.py --refresh-existing --dry-run"
             echo -e "  ${CYAN}── Step 2/2: Team Assignments Preview ──${NC}"
-            run_cmd "python3 sync_teams.py --config $CONFIG_FILE --dry-run" ;;
+            run_cmd "python3 sync_teams.py --dry-run" ;;
         2)  confirm "Update all user info and verify all team assignments?" && {
                 echo -e "\n  ${CYAN}── Step 1/2: Refreshing User Info ──${NC}"
-                run_cmd "python3 sync_users.py --config $CONFIG_FILE --refresh-existing"
+                run_cmd "python3 sync_users.py --refresh-existing"
                 echo -e "  ${CYAN}── Step 2/2: Syncing Team Assignments ──${NC}"
-                run_cmd "python3 sync_teams.py --config $CONFIG_FILE"
+                run_cmd "python3 sync_teams.py"
                 echo -e "\n  ${GREEN}${BOLD}✔ Done!${NC}"
             } ;;
         0) return ;;

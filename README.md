@@ -71,33 +71,34 @@ All scripts can also be called directly without the interactive menu.
 ### User Sync
 
 ```bash
+
 # Add users from an LDAP group
-python3 sync_users.py --config config.yml --group SalesTeam
+python3 sync_users.py --group SalesTeam
 
 # Add a single user by LDAP login
-python3 sync_users.py --config config.yml --user jdoe
+python3 sync_users.py --user jdoe
 
 # Refresh name/email for all existing Grafana users (no new accounts created)
-python3 sync_users.py --config config.yml --refresh-existing
+python3 sync_users.py --refresh-existing
 
 # Dry-run any of the above
-python3 sync_users.py --config config.yml --group SalesTeam --dry-run
-python3 sync_users.py --config config.yml --user jdoe --dry-run
-python3 sync_users.py --config config.yml --refresh-existing --dry-run
+python3 sync_users.py --group SalesTeam --dry-run
+python3 sync_users.py --user jdoe --dry-run
+python3 sync_users.py --refresh-existing --dry-run
 ```
 
 ### Team Sync
 
 ```bash
 # Sync all _LDAP teams
-python3 sync_teams.py --config config.yml
+python3 sync_teams.py
 
 # Sync a specific team
-python3 sync_teams.py --config config.yml --team SalesTeam_LDAP
+python3 sync_teams.py --team SalesTeam_LDAP
 
 # Dry-run
-python3 sync_teams.py --config config.yml --dry-run
-python3 sync_teams.py --config config.yml --team SalesTeam_LDAP --dry-run
+python3 sync_teams.py --dry-run
+python3 sync_teams.py --team SalesTeam_LDAP --dry-run
 ```
 
 ---

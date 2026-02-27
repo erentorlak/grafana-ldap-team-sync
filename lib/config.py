@@ -5,7 +5,8 @@ logger = logging.getLogger(__name__)
 
 
 class config:
-    def __init__(self, config_path):
+    def __init__(self, config_path="config.yml"):
+        """Load configuration from the given path (defaults to `config.yml`)."""
         try:
             with open(config_path) as f:
                 raw = yaml.safe_load(f)["config"]

@@ -6,11 +6,11 @@ Fetches users from LDAP and creates or updates their Grafana accounts.
 Does not manage team membership — accounts only.
 
 Usage:
-    python3 sync_users_only.py --config config.yml
-    python3 sync_users_only.py --config config.yml --user jdoe
-    python3 sync_users_only.py --config config.yml --group SalesTeam
-    python3 sync_users_only.py --config config.yml --refresh-existing
-    python3 sync_users_only.py --config config.yml --dry-run
+    python3 sync_users_only.py
+    python3 sync_users_only.py --user jdoe
+    python3 sync_users_only.py --group SalesTeam
+    python3 sync_users_only.py --refresh-existing
+    python3 sync_users_only.py --dry-run
 """
 
 import argparse
@@ -115,7 +115,7 @@ def sync_users(ldap_users):
 
 def main():
     parser = argparse.ArgumentParser(description="Sync LDAP users to Grafana.")
-    parser.add_argument("--config", dest="config_path", required=True)
+    # The config file defaults to `config.yml` in the current directory.
     parser.add_argument("--user", dest="single_user", default=None,
                         help="Sync a single user by LDAP login (e.g. jdoe)")
     parser.add_argument("--group", dest="group_name", default=None,
@@ -132,7 +132,7 @@ def main():
     if args.dry_run:
         logger.info("!! DRY-RUN MODE — no changes will be applied !!")
 
-    cfg = config(args.config_path)
+    cfg = config()
     cfg.DRY_RUN = args.dry_run
 
     setup_grafana(cfg)
